@@ -1,0 +1,36 @@
+<div class="login-container">
+
+    <h1 class="title">
+        Looking For
+    </h1>
+
+    <mat-icon></mat-icon>
+
+    <div class="login-box">
+
+        <h2>Entrar</h2>
+
+        <!-- Formulário de Login -->
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+            <input type="text" placeholder="Usuário" formControlName="email" class="input" />
+            <input type="password" placeholder="Senha" formControlName="senha" class="input" />
+
+            <!-- Botão de submit -->
+            <button type="submit" class="btn-login">Entrar</button>
+
+        </form>
+
+        <a class="forgot-password" routerLink="/recuperar-senha">Esqueci a senha</a>
+
+        <p>
+            Não tem conta?
+            <a class="register-text" routerLink="/cadastrar">Cadastrar-se</a>
+        </p>
+
+    </div>
+
+    <!-- Componente de recuperação de senha -->
+    <app-forgot-password *ngIf="showForgotPassword" (close)="closeForgotPassword()"></app-forgot-password>
+
+</div>

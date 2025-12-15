@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="card">
+
+    <h2>Cadastro</h2>
+    <p class="subtitle">Crie sua conta</p>
+
+    <form [formGroup]="cadastroForm" (ngSubmit)="cadastrar()">
+
+      <div class="field">
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" formControlName="nome" placeholder="Digite seu nome">
+        <small *ngIf="cadastroForm.get('nome')?.touched && cadastroForm.get('nome')?.invalid">
+          Nome obrigatório (mín. 3 caracteres)
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="Digite seu email">
+        <small *ngIf="cadastroForm.get('email')?.touched && cadastroForm.get('email')?.invalid">
+          Email inválido
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" formControlName="senha" placeholder="Digite sua senha">
+        <small *ngIf="cadastroForm.get('senha')?.touched && cadastroForm.get('senha')?.invalid">
+          Mínimo de 6 caracteres
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="confirmarSenha">Confirmar Senha</label>
+        <input id="confirmarSenha" type="password" formControlName="confirmarSenha" placeholder="Confirme sua senha">
+        <small *ngIf="cadastroForm.hasError('senhasDiferentes') && cadastroForm.get('confirmarSenha')?.touched">
+          As senhas não coincidem
+        </small>
+      </div>
+
+      <button type="submit" [disabled]="cadastroForm.invalid">
+        Cadastrar
+      </button>
+
+    </form>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="sensores-container">
+  <h2>Meus Sensores</h2>
+
+  <ul class="sensor-list">
+    <li *ngFor="let sensor of sensores">
+      <span class="sensor-id">{{ sensor.id }}</span>
+      <input #nomeInput type="text" [value]="sensor.nome" (blur)="renomearSensor(sensor, nomeInput.value)" />
+      <button class="btn-beep" (click)="emitirBeep(sensor)">
+        Beep
+      </button>
+    </li>
+  </ul>
+
+  <button type="button" class="btn-voltar" (click)="voltar()">Voltar</button>
+</div>
